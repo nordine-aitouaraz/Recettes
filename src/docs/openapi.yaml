@@ -1,0 +1,67 @@
+openapi: 3.0.0
+info:
+  title: Cahier de Recettes API
+  version: 1.0.0
+  description: API REST collaborative pour recettes de cuisine
+servers:
+  - url: http://localhost:4000/api
+    description: Development server
+components:
+  schemas:
+    Ingredient:
+      type: object
+      required:
+        - nom
+        - quantite
+      properties:
+        nom:
+          type: string
+          example: Farine
+        quantite:
+          type: string
+          example: 200g
+    Recipe:
+      type: object
+      required:
+        - title
+        - description
+        - ingredients
+        - etapes
+        - prepTimeMinutes
+        - cookTimeMinutes
+        - servings
+      properties:
+        title:
+          type: string
+          example: Tarte tatin de mamie
+        description:
+          type: string
+          example: Une recette familiale simple et rapide.
+        ingredients:
+          type: array
+          items:
+            $ref: "#/components/schemas/Ingredient"
+        etapes:
+          type: array
+          items:
+            type: string
+          example:
+            - Eplucher et couper les pommes en tranches.
+            - Faire carameliser le sucre dans la poele.
+            - Disposer les pommes et recouvrir de pate.
+            - Cuire 25 min au four a 180 degres.
+        prepTimeMinutes:
+          type: integer
+          example: 35
+        cookTimeMinutes:
+          type: integer
+          example: 0
+        servings:
+          type: integer
+          example: 2
+        difficulty:
+          type: string
+          example: easy
+        category:
+          type: string
+          example: general

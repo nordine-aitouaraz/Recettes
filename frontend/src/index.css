@@ -1,0 +1,30 @@
+@import url("https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;500;700&family=Fraunces:opsz,wght@9..144,700&display=swap");
+
+:root {
+  --bg: #f7efe5;
+  --paper: #fffdf9;
+  --line: #d8c4ad;
+  --ink: #29180f;
+  --ink-soft: #6b4937;
+  --accent: #ad3f1f;
+  --body-font: "Bricolage Grotesque", "Trebuchet MS", sans-serif;
+  --title-font: "Fraunces", Georgia, serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: var(--body-font);
+  color: var(--ink-soft);
+  background:
+    radial-gradient(circle at 15% 15%, #ffe8be 0%, transparent 35%),
+    radial-gradient(circle at 85% 0%, #ffd8b7 0%, transparent 32%), var(--bg);
+}
+
+#root {
+  min-height: 100vh;
+}
